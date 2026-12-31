@@ -14,13 +14,17 @@
 </div>
 
 ---
-## Submission Materials
+## Demo
 
-| File |
-|------|
-| [Agri-Trust - Africa Digital ID Hackathon  2026.pptx](https://github.com/user-attachments/files/26490681/Agri-Trust.-.Africa.Digital.ID.Hackathon.2026.pptx)
-| [Agri-Trust Demo](https://github.com/user-attachments/assets/9a17ef2f-1c9c-4e3b-b332-16155a1251a0)
-| [Agri-Trust-Presentation](https://github.com/user-attachments/assets/6d2c1729-77d6-4fa8-9302-ec2d556c460b)
+**Product demo (4 min 50 s).** Registering a farmer, linking a digital ID, recording a sale, and checking it by SMS and USSD.
+
+[![Watch the AgriTrust demo](media/demo-poster.jpg)](media/agritrust-demo.mp4)
+
+**Presentation (5 min 50 s).** The hackathon pitch.
+
+[![Watch the AgriTrust presentation](media/presentation-poster.jpg)](media/agritrust-presentation.mp4)
+
+---
 
 ## The Problem
 
