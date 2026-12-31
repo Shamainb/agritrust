@@ -1,0 +1,22 @@
+# Keys
+keys/
+
+# Environment files
+.env
+backend/.env
+agritrust-admin/.env
+
+# Node modules
+node_modules/
+backend/node_modules/
+agritrust-admin/node_modules/
+
+# Uploads
+backend/uploads/
+
+# Build
+agritrust-admin/build/
+
+# Logs
+*.log
+esignet/

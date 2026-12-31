@@ -1,0 +1,44 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    container_name: agritrust-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: agritrust
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: agritrust-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_USER: postgres
+      DB_HOST: db
+      DB_NAME: agritrust
+      DB_PASSWORD: postgres
+      DB_PORT: 5432
+      AT_API_KEY: ${AT_API_KEY:-}
+      AT_USERNAME: sandbox
+      MOSIP_CLIENT_ID: agritrust-client-v2
+      MOSIP_PRIVATE_KEY_PATH: /app/keys/private.pem
+      MOSIP_AUTHORIZE_URL: http://host.docker.internal:8088/authorize
+      MOSIP_TOKEN_URL: http://host.docker.internal:8088/v1/esignet/oauth/v2/token
+      MOSIP_USERINFO_URL: http://host.docker.internal:8088/v1/esignet/oidc/userinfo
+      MOSIP_REDIRECT_URI: http://localhost:5000/api/mosip/callback
+      FRONTEND_URL: http://localhost:3002
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./keys:/app/keys
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
